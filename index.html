@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour toi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7') no-repeat center/cover;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Overlay sombre */
+.overlay {
+    background: rgba(0,0,0,0.5);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* Contenu */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #ffccd5;
+}
+
+/* Machine à écrire */
+#poeme {
+    font-size: 18px;
+    max-width: 500px;
+    margin: auto;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* Bouton */
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+    margin-top: 20px;
+    font-size: 18px;
+    color: #ffd1dc;
+}
+
+/* Coeurs */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: float 6s infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    left: -10px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh) rotate(45deg);}
+    100% {transform: translateY(-10vh) rotate(45deg);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <h1>Pour toi, mon amour ❤️</h1>
+
+    <div id="poeme"></div>
+
+    <button onclick="showMessage()">Clique ici 💌</button>
+
+    <div class="hidden" id="secret">
+        Tu es la plus belle chose qui me soit arrivée, ma princesse. 💖
+    </div>
+</div>
+
+<!-- Musique -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// TON POÈME (remplace ici)
+let text = `C’est vrai que je ne suis plus fort en poème,  
+Mais je veux essayer pour toi, ma princesse.  
+Chaque jour à tes côtés est un précieux emblème,  
+Un trésor que je chéris, une douce promesse.
+
+Dans tes yeux, je trouve un éclat de lumière,  
+Une étoile qui guide mon cœur éperdu.  
+Ton sourire est la clé de ma douce prière,  
+Chaque instant avec toi est un rêve devenu réel.
+
+Ton rire résonne comme une douce mélodie,  
+Il danse dans l’air et fait vibrer mon âme.  
+Avec toi, je découvre une nouvelle symphonie,  
+L’amour que je ressens, un feu, une flamme intarissable.
+
+Chaque moment partagé, un cadeau du destin,  
+Je savoure chaque seconde, comme un vin précieux.  
+Ta tendresse m’enveloppe, me rend serein,  
+Avec toi, ma vie est un tableau radieux.
+
+Alors, ma belle Myriam, je te dédie ces vers,  
+Pour te dire combien tu es essentielle à mes jours.  
+Mon amour pour toi est un océan, une mer,  
+Et chaque vague qui monte, c’est un cri de mon amour pour toi ma princesse. ❤️`;
+
+// Effet machine à écrire
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("poeme").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+typeWriter();
+
+// Message secret
+function showMessage() {
+    document.getElementById("secret").style.display = "block";
+}
+
+// Génération de coeurs
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+
+</script>
+
+</body>
+</html>
